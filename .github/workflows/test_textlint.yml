@@ -26,7 +26,7 @@ jobs:
 
       - name: Verify textlint server
         run: |
-          curl -X POST -H "Content-Type: application/json" -d test/textlint_input.txt -o test/textlint_output.txt http://localhost:3000 
+          curl -X POST -H "Content-Type: application/json" -d test/textlint_input.txt -o test/textlint_output.txt http://localhost:3000/lint 
           diff test/textlint_output_expected.txt test/textlint_output.txt
           compare=$?
           if [ $compare -eq 0 ]; then
