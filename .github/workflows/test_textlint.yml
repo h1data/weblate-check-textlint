@@ -1,0 +1,43 @@
+name: Test
+
+on:
+  push:
+    paths:
+      - '.github/workflows/test_textlint.yml'
+      - 'textlint-server/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test-textlint-server:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build container image
+        run: docker build -t textlint-server .\textlint-server
+      
+      - name: Start textlint server
+        run: docker run --rm -d --name textlint-test -p 3000:3000 --env-file .\environment textlint-server
+
+      - name: Verify textlint server
+        run: |
+          curl -X POST -H "Content-Type: application/json" -d test/textlint_input.txt -o test/textlint_output.txt http://localhost:3000 
+          diff test/textlint_output_expected.txt test/textlint_output.txt
+          compare=$?
+          if [ $compare -eq 0 ]; then
+            echo "[OK] The response from textlint-server is the same as the expecting"
+          else
+            echo "[NG] The response from textlint-server is not the same as the expecting"
+            result=1
+          fi
+          exit $result
+
+      - name: Stop textlint server
+        if: always()
+        run: |
+          docker rm -fv textlint-test
