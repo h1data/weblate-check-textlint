@@ -27,7 +27,7 @@ jobs:
 
       - name: Verify textlint server
         run: |
-          curl -X POST -H "Content-Type: application/json" -d test/textlint_input.txt -o test/textlint_output.txt http://localhost:3000/lint 
+          curl --retry 10 --retry-all-errors --retry-delay 1 --retry-max-time 30 -X POST -H "Content-Type: application/json" -d @test/textlint_input.txt -o test/textlint_output.txt http://localhost:3000/lint 
           cat test/textlint_output.txt
           diff test/textlint_output_expected.txt test/textlint_output.txt
           compare=$?
