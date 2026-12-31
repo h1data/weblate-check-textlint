@@ -1,0 +1,24 @@
+{
+  "name": "weblate-check-textlint",
+  "version": "1.0.0",
+  "description": "[Weblate](https://weblate.org/)でtextlintと連携し翻訳文のチェックを行う独自チェックです。<br>\r [JTF日本語標準スタイルガイド（翻訳用）ルールセット](https://github.com/textlint-ja/textlint-rule-preset-JTF-style)および[技術文書向けのtextlintルールプリセット](https://github.com/textlint-ja/textlint-rule-preset-ja-technical-writing)を用いた翻訳文のチェックを行います。",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/h1data/weblate-check-textlint.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/h1data/weblate-check-textlint/issues"
+  },
+  "homepage": "https://github.com/h1data/weblate-check-textlint#readme",
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12"
+  }
+}

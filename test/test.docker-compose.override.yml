@@ -1,0 +1,9 @@
+version: '3'
+services:
+  weblate:
+    ports:
+      - 8080:8080
+    environment:
+      WEBLATE_SITE_DOMAIN: localhost
+      WEBLATE_ALLOWED_HOSTS: localhost
+      WEBLATE_ADMIN_PASSWORD: thisistestadminpassworddonotusethis
