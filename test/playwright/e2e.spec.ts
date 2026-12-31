@@ -3,8 +3,7 @@ import { test, expect } from '@playwright/test';
 test('test textlint check in Weblate', async ({ page }) => {
 
   // goto Weblate page and sign in
-  await page.goto('http://localhost:8080/');
-  await page.getByRole('link', { name: 'サインイン' }).click();
+  await page.goto('http://localhost:8080/accounts/login/');
   await page.getByRole('textbox', { name: 'ユーザー名もしくはメールアドレス' }).fill('admin');
   await page.getByRole('textbox', { name: 'パスワード' }).fill('thisistestadminpassworddonotusethis');  // TODO use secret
   await page.getByRole('button', { name: 'サインイン' }).click();
