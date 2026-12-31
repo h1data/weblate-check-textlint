@@ -47,6 +47,7 @@ test('test textlint check in Weblate', async ({ page }) => {
   await page.getByRole('link', { name: 'Test Component' }).click();
   await page.getByRole('link', { name: '新しい翻訳を開始する' }).click();
   await page.getByRole('combobox', { name: '言語' }).click();
+  await page.getByRole('combobox', { name: '言語' }).fill('ja');
   await page.getByRole('listbox', { name: '言語' }).getByRole('option', { name: '日本語 (ja)' }).click();
   await page.locator('#id_lang').selectOption('ja');
   await page.getByRole('combobox', { name: '言語' }).press('Escape');
