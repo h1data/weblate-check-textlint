@@ -43,7 +43,7 @@ jobs:
       if: ${{ !cancelled() }}
       with:
         name: playwright-screenshot
-        path: screenshot.png
+        path: test-results/screenshot.png
         retention-days: 30
     - name: Drop containers
       if: always()

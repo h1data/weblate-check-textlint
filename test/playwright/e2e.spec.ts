@@ -45,7 +45,12 @@ test('test textlint check in Weblate', async ({ page }) => {
 
   // set a test translation
   await page.getByRole('link', { name: 'Test Component' }).click();
-  await page.getByRole('button', { name: '翻訳の作成' }).click();
+  await page.getByRole('link', { name: '新しい翻訳を開始する' }).click();
+  await page.getByRole('combobox', { name: '言語' }).click();
+  await page.getByRole('listbox', { name: '言語' }).getByRole('option', { name: '日本語 (ja)' }).click();
+  await page.locator('#id_lang').selectOption('ja');
+  await page.getByRole('combobox', { name: '言語' }).press('Escape');
+  await page.getByRole('button', { name: '新しい翻訳を開始する' }).click();
   await page.getByRole('link', { name: 'すべての文字列' }).click();
   await page.getByRole('textbox', { name: '日本語' }).fill('翻訳文を設定することができます。');
   await page.getByRole('button', { name: '保存のみ' }).click();
@@ -53,5 +58,5 @@ test('test textlint check in Weblate', async ({ page }) => {
   // assert check result and take a screenshot
   await expect(page.locator('body')).toContainText('textlintチェック違反');
   await expect(page.locator('body')).toContainText('することができます');
-  await page.screenshot({ path: 'screenshot.png' });
+  await page.screenshot({ path: 'test-results/screenshot.png' });
 });
