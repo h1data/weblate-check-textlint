@@ -1,9 +1,9 @@
-name: Test
+name: API Test
 
 on:
   push:
     paths:
-      - '.github/workflows/test_textlint.yml'
+      - '.github/workflows/api_test_textlint.yml'
       - 'test/textlint_*.txt'
       - 'textlint-server/**'
   workflow_dispatch:
